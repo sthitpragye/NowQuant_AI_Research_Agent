@@ -96,3 +96,11 @@ urlencoding = "2.1"
 # DATE/TIME - Used to convert Yahoo Finance unix timestamps into readable dates
 # =============================================================================
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+# =============================================================================
+# SCREENSHOT INGESTION - decoding user-submitted images for hidden-web capture
+# =============================================================================
+# base64: screenshots arrive as base64-encoded image bytes in the job JSON
+# (agent-to-agent transport has no multipart/file-upload channel, so this
+# is the simplest encoding that survives a JSON round-trip).
+base64 = "0.22"

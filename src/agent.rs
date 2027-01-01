@@ -276,6 +276,6 @@ mod tests {
     #[test]
     fn test_system_prompt_not_empty() {
         assert!(!RESEARCH_SYSTEM_PROMPT.is_empty());
-        assert!(RESEARCH_SYSTEM_PROMPT.contains("research"));
+        assert!(RESEARCH_SYSTEM_PROMPT.contains("financial analyst"));
     }
 }
