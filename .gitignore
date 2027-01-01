@@ -1,48 +1,10 @@
-# Rust / Cargo
-/target/
-**/target/
-.cargo-checksum.json
-
-# Generated reports
-out/
-
-# Build artifacts
-*.rlib
-*.so
-*.dylib
-*.dll
-*.o
-*.rmeta
-
-# Debug / profiling
-*.prof
-*.dSYM/
-
-# IDEs and editors
-.vscode/
-.idea/
-*.swp
-*~
-
-# OS files
 .DS_Store
-Thumbs.db
-
-# Environment and secrets
+.vscode/
 .env
-.env.*.local
-*.pem
-*.key
-
-# Logs and coverage
-*.log
-coverage/
-lcov-report/
-
-# Python (if present)
+.venv*/
 __pycache__/
-*.py[cod]
 
-# Nix / build outputs
-result
-/flake.lock
+# Kept on this Mac only
+/*.ipynb
+/*.pdf
+/PROJECT_GUIDE.md

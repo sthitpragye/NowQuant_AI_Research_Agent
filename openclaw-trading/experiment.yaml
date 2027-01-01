@@ -1,0 +1,89 @@
+experiment:
+  name: ftse100_ai_strategy_discovery
+  version: 2
+instrument:
+  name: FTSE 100 Index Futures
+  continuous_symbol: Z.v.0
+  dataset: IFLL.IMPACT
+  publisher_id: 99
+  publisher_classification: ICE Europe Financials - On-Market
+  currency: GBP
+data:
+  file: data/processed/ftse_100_1m_canonical_v2.parquet
+  schema: ohlcv-1m
+  timezone: UTC
+  start: '2023-01-03T01:00:00Z'
+  end: '2026-06-30T19:59:00Z'
+  sha256: 4894753bfc63839ca4e0fc18c9088838484c19a8d3edf0f09f6c68e36ba0a3fa
+split:
+  discovery_start: '2023-01-01'
+  discovery_end: '2024-12-31'
+  validation_start: '2025-01-01'
+  validation_end: '2025-12-31'
+  holdout_start: '2026-01-01'
+  holdout_end: '2026-06-30'
+execution:
+  signal_timing: bar_close
+  fill_timing: next_available_bar_open
+  allow_same_bar_fill: false
+  allow_lookahead: false
+position:
+  allowed_positions:
+  - -1
+  - 0
+  - 1
+  maximum_absolute_position: 1
+  short_selling: true
+leverage:
+  target_gross_leverage: 20.0
+  maximum_gross_leverage: 20.0
+costs:
+  commission_bps_per_side: 0.5
+  slippage_bps_per_side: 1.0
+  total_assumed_cost_bps_per_side: 1.5
+rolls:
+  continuous_series_is_unadjusted: true
+  allow_new_entry_on_roll_transition: false
+  force_flat_before_roll_transition: true
+  roll_transition_source: reports/ftse_roll_transitions.csv
+risk:
+  initial_capital_gbp: 100000.0
+  maximum_strategy_drawdown: 0.3
+  stop_backtest_on_drawdown_breach: true
+metrics:
+  annualization_days: 252
+  risk_free_rate: 0.0
+  required:
+  - total_return
+  - annualized_return
+  - annualized_volatility
+  - sharpe_ratio
+  - sortino_ratio
+  - maximum_drawdown
+  - calmar_ratio
+  - trade_count
+  - win_rate
+  - profit_factor
+  - average_trade_return
+  - turnover
+agent_constraints:
+  historical_market_data_visible_to_agent: false
+  backtest_results_visible_during_initial_discovery: false
+  holdout_results_visible_to_agent: false
+  agent_may_modify_engine: false
+  agent_may_modify_experiment_specification: false
+  agent_may_write_strategy_modules: true
+  agent_may_write_research_notes: true
+strategy_interface:
+  input:
+  - ts_event
+  - open
+  - high
+  - low
+  - close
+  - volume
+  output_column: signal
+  allowed_signal_values:
+  - -1
+  - 0
+  - 1

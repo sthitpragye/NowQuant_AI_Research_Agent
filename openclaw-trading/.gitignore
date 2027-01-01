@@ -1,0 +1,25 @@
+# Environments, caches and system files
+.venv*/
+__pycache__/
+.DS_Store
+.env
+
+# Market data and generated output
+data/
+results/
+
+# OpenClaw workspace files (local only)
+/.openclaw/
+/agent-workspace/
+/AGENTS.md
+/BOOTSTRAP.md
+/HEARTBEAT.md
+/IDENTITY.md
+/SOUL.md
+/TOOLS.md
+/USER.md
+/openclaw-workspace-state.json
+
+# Generated reports, except the roll dates used by backtests
+reports/*
+!reports/ftse_roll_transitions.csv

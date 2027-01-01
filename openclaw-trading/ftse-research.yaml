@@ -1,0 +1,10 @@
+# agents/ftse-research.yaml (or wherever OpenClaw expects agent configs)
+name: ftse-research
+tools:
+  - read
+  - write
+  - edit
+  - apply_patch
+  - exec
+  - process
+# no skills, no broad system prompt, no full tool schema surface
