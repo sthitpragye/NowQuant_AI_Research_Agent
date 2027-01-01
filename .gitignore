@@ -3,8 +3,8 @@
 **/target/
 .cargo-checksum.json
 
-# If this is an application you may want to keep Cargo.lock; adjust if needed
-Cargo.lock
+# Generated reports
+out/
 
 # Build artifacts
 *.rlib
